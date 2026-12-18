@@ -95,6 +95,24 @@ And from the command line:
    more about how to handle files in parameters.
 ```
 
+### Optional Arguments Before Variadic Arguments
+
+An optional argument cannot be placed before a required variadic argument.
+For example, declaring an optional `unit` argument with a default before a
+required `cities` argument with `nargs=-1` raises a `TypeError`, because input
+such as `paris` is ambiguous: it could be either the optional `unit` value
+(leaving `cities` missing) or the first value of `cities` (using the default
+for `unit`). Use an option instead.
+
+An optional argument before an optional variadic argument is allowed, but
+should be used sparingly. Positional values are assigned from left to right,
+so the optional argument always consumes the first value if one is given.
+For example, with an optional `unit` argument followed by an optional
+variadic `cities` argument, `kelvin paris london` sets `unit` to `kelvin`
+and `cities` to `("paris", "london")`, while `paris` alone sets `unit` to
+`paris` and leaves `cities` empty. There is no way to pass only cities
+without also passing the optional argument.
+
 ## Argument Escape Sequences
 
 If you want to process arguments that look like options, like a file
